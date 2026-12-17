@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f3ee">
+<title>תוכנית ליווי · רועי</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Lexend:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== צבעים: מותג Next Point (קובץ המותג, סעיף 7) ===== */
+:root{--paper:#f4f3ee;--card:#fff;--ink:#111;--mut:#5c5a54;--line:#dcd9d0;--green:#c8f03c;--gtext:#4f6b00;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+.wrap{max-width:560px;margin:0 auto;padding:14px 18px calc(110px + env(safe-area-inset-bottom))}
+
+/* ===== לוגו (direction:ltr חובה, אחרת מתהפך) ===== */
+.logo{direction:ltr;display:inline-flex;align-items:center;gap:8px;font:500 15px Lexend,Heebo,sans-serif;color:var(--ink)}
+.mark{display:inline-flex;align-items:center;background:var(--ink);border-radius:20px;padding:6px 8px}
+.mark i{width:7px;height:7px;border-radius:50%;background:var(--paper);display:block}
+.mark b{width:14px;height:2px;background:var(--paper);display:block}
+.mark i+b+i{background:var(--green)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 18px}
+header.top .who{font-size:15px;color:var(--mut);font-weight:500}
+
+/* ===== טיפוגרפיה ===== */
+h1{font-size:32px;line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.3px}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:800}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px;font-weight:700}
+p{font-size:17px;line-height:1.6;margin:0 0 12px}
+.kick{font-size:14px;font-weight:700;color:var(--gtext);margin:0 0 6px}
+.mut{color:var(--mut)}
+.sec{margin:34px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card+.card{margin-top:12px}
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding:0 18px 0 0;margin:0 0 10px;font-size:17px;line-height:1.55}
+ul.dots li::before{content:"";position:absolute;right:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+ol.num{margin:0;padding:0 22px 0 0}
+ol.num li{font-size:17px;line-height:1.55;margin:0 0 12px;padding-right:4px}
+ol.num li::marker{font-weight:800}
+b{font-weight:700}
+
+/* ===== מסך הבית ===== */
+.hero{padding:6px 0 4px}
+.hero .dates{font-size:16px;color:var(--mut);margin:0}
+.now{margin-top:22px;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:20px}
+.now .kick{color:var(--green)}
+.now h2{color:#fff}
+.now p{color:#e9e7e0;margin:0}
+.bar{height:8px;background:#ffffff26;border-radius:8px;overflow:hidden;margin:16px 0 8px}
+.bar>i{display:block;height:100%;width:0;background:var(--green);border-radius:8px;transition:width .4s}
+.barlbl{font-size:15px;color:#e9e7e0}
+.bar.light{background:var(--line)}
+.bar.light>i{background:var(--gtext)}
+
+/* ===== מסלול: קו ונקודות ===== */
+.track{position:relative;margin:6px 0 0;padding:0 34px 0 0}
+.track::before{content:"";position:absolute;right:11px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.stop{position:relative;padding:0 0 22px}
+.stop:last-child{padding-bottom:0}
+.stop::before{content:"";position:absolute;right:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.stop.done::before{background:var(--ink)}
+.stop.cur::before{background:var(--green);border-color:var(--ink);box-shadow:0 0 0 5px #c8f03c55}
+.stop .wk{font-size:14px;font-weight:700;color:var(--mut)}
+.stop .tt{font-size:19px;font-weight:800;margin:2px 0 2px}
+.stop .gl{font-size:16px;line-height:1.5;color:var(--mut);margin:0}
+button.stop{all:unset;display:block;position:relative;padding:0 0 22px;cursor:pointer;width:100%}
+
+/* ===== שיחות ===== */
+.call{border-top:1px solid var(--line);padding:16px 0 4px}
+.call:first-of-type{border-top:0;padding-top:4px}
+.call .cn{font-size:14px;font-weight:700;color:var(--gtext);margin:0 0 2px}
+
+/* ===== משימות ===== */
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li{border-top:1px solid var(--line)}
+.tasks li:first-child{border-top:0}
+.tasks label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;cursor:pointer;font-size:17px;line-height:1.5}
+.tasks input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:7px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.tasks input::after{content:"";width:12px;height:7px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.tasks input:checked{background:var(--green)}
+.tasks input:checked::after{opacity:1}
+.tasks input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:#0005}
+.tasks input:focus-visible{outline:3px solid var(--gtext);outline-offset:2px}
+
+/* ===== טבלת החודש ===== */
+.row{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:2px}
+.row .n{font:800 22px Heebo,system-ui,sans-serif;line-height:1.2}
+.row .a{font-size:16px;line-height:1.5}
+.row .o{grid-column:2;font-size:15px;color:var(--gtext);font-weight:700}
+
+/* ===== לשוניות שבוע ===== */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:30px;padding:9px 16px;font:500 15px Heebo;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* ===== חומרים ===== */
+.mat h3{margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font:700 16px Heebo;cursor:pointer;text-decoration:none}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.green{background:var(--green);color:var(--ink)}
+.btn.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.note{border-right:3px solid var(--ink);padding:2px 12px 2px 0;margin:16px 0 0}
+
+/* ===== ניווט תחתון ===== */
+nav.tabs{position:fixed;inset:auto 0 0 0;background:#f4f3eef2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+nav.tabs .in{display:flex;width:100%;max-width:560px}
+nav.tabs button{flex:1;border:0;background:none;font:500 13px Heebo;color:var(--mut);padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border-radius:12px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
+nav.tabs button[aria-current="page"] .pip{background:var(--green)}
+.pip{width:34px;height:4px;border-radius:4px;background:transparent;margin-top:1px}
+
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:30px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.install{margin-top:14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.install p{margin:0;font-size:15px}
+.foot{margin:40px 0 0;font-size:14px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo"><span class="mark"><i></i><b></b><i></i></span>Next Point</span>
+    <span class="who">רועי</span>
+  </header>
+  <main id="view"></main>
+  <p class="foot">החומרים באפליקציה לשימוש שלך בלבד.</p>
+</div>
+
+<nav class="tabs" aria-label="ניווט">
+  <div class="in">
+    <button data-go="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>השבוע שלי<span class="pip"></span></button>
+    <button data-go="plan"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9M11 12h6"/></svg>התוכנית<span class="pip"></span></button>
+    <button data-go="mat"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>חומרים<span class="pip"></span></button>
+    <button data-go="terms"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>המטרה<span class="pip"></span></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   התוכן. מזהי המשימות (id) קבועים: אל תשנה אותם,
+   אחרת הסימונים שרועי כבר עשה יאבדו.
+   ========================================================= */
+const PLAN = {
+  start: "2026-12-20", end: "2027-01-19",
+  weeks: [
+    { n:1, title:"הבסיס", range:"20–26.12", from:"2026-12-20", to:"2026-12-26",
+      goal:"בסוף השבוע: החומר מהדודה אסוף, הטיוטה בבנייה, ויש רשימה של 30 קוסמטיקאיות.",
+      calls:[
+        { n:1, title:"דף שמביא פניות", items:[
+          "פעולה ראשית אחת לכל דף, למשל \"לקבוע תור בוואטסאפ\". כל חלק בדף נבחן לפי השאלה אם הוא מקרב אליה.",
+          "סדר שעובד: מסך ראשון ← הוכחה (עבודות אמיתיות) ← מה מקבלים ← המלצות ← שאלות נפוצות ← כפתור לפעולה.",
+          "הטלפון קודם: הלקוחה פותחת את הדף מהטלפון, אז בונים ובודקים בו.",
+          "מה אוספים מהדודה, ולמה כל דבר נכנס לדף.",
+          "איך מחברים את חומרי העבודה ל-Claude, כדי שכל דף ייבנה לפי אותם כללים."
+        ]},
+        { n:2, title:"עיצוב, ואת מי מחפשים", items:[
+          "6 עקרונות העיצוב: מסך ראשון, סקאלה, מרווחים, תמונה, זהות וקצב.",
+          "מה עושה דף \"נראה כמו AI\": קישוטים במקום חומר, המלצות מומצאות, מספרים שלא בדקת. כל מה שבדף אמיתי, או טקסט פשוט.",
+          "4 כיוונים לפתיחה של הדף של הדודה, ובוחרים אחד.",
+          "את מי מחפשים: קוסמטיקאיות מאינסטגרם ומגוגל מפות, עם לקוחות ותמונות של עבודות, ובלי אתר. בודקים ביו, היילייטים וקישורים לפני שפונים."
+        ]}
+      ],
+      tasks:[
+        {id:"w1a", t:"10–15 תמונות של עבודות אמיתיות מהדודה."},
+        {id:"w1b", t:"הטיפולים, המחירים והאזור שלה."},
+        {id:"w1c", t:"המלצות אמיתיות מהוואטסאפ שלה, באישור הלקוחות."},
+        {id:"w1d", t:"לשאול אותה איזה טיפול היא רוצה למכור יותר."},
+        {id:"w1e", t:"פרויקט ב-Claude עם חומרי העבודה."},
+        {id:"w1f", t:"טיוטה של הדף, אליי לפני שיחה 3."},
+        {id:"w1g", t:"רשימה של 30 קוסמטיקאיות מתאימות, ולכל אחת בעיה אחת שראית בפרופיל שלה."}
+      ]},
+    { n:2, title:"הדף באוויר ו-5 פניות ראשונות", range:"27.12–2.1", from:"2026-12-27", to:"2027-01-02",
+      goal:"בסוף השבוע: הדף של הדודה באוויר ובביו שלה, ו-5 פניות יצאו.",
+      calls:[
+        { n:3, title:"בדיקה, הצעה ופנייה", when:"27 או 28.12", items:[
+          "בודקים את הטיוטה בטלפון מול 6 העקרונות, ואני מחזיר הערות.",
+          "מעלים לאחסון חינמי (GitHub Pages או Netlify), צעד אחרי צעד.",
+          "כפתור שסופר פניות: פותח וואטסאפ עם \"היי, הגעתי מהאתר\". ככה הדודה יודעת כמה פניות הגיעו מהדף, ויש לך מספר אמיתי להראות.",
+          "ההצעה: מה היא מקבלת (דף אחד, כמה סבבי תיקונים, תוך כמה ימים באוויר) ומה היא נותנת (תמונות, מחירים, המלצות).",
+          "המחיר: 350 ₪ מחיר פתיחה. כשיהיו לך עבודות טובות, המחיר עולה בהדרגה. מקדמה של 150 ₪, תמיד לפני שמתחילים לבנות. היתרה, 200 ₪, כשהדף מוכן.",
+          "ההודעה הראשונה: בעיה שראית אצלה, איך דף פותר אותה, והצעה להכין לה טיוטה בחינם. בלי מחיר."
+        ]},
+        { n:4, title:"שולחים, ומה עושים כשהיא אומרת כן", items:[
+          "עוברים על 5 ההודעות שכתבת ושולחים יחד.",
+          "מי שעונה \"כן\" מקבלת פתיחה ועוד חלק אחד מהחומר האמיתי שלה, באוויר, וסרטון הסבר של 45–75 שניות בקול שלך.",
+          "הסרטון: מי אני, מה ראיתי אצלה, מה בניתי ולמה, איך זה יעזור לה, למה דווקא דף כזה, וסיום בלי מחיר: \"אם בא לך שאסיים, תכתבי לי\".",
+          "כשהיא שואלת כמה: מספר אחד, ברור, בלי להתנצל.",
+          "הודעת המשך אחת בלבד, אחרי 4–5 ימים בלי תשובה."
+        ]}
+      ],
+      tasks:[
+        {id:"w2a", t:"תיקונים לפי ההערות, והדודה מאשרת טקסטים ותמונות."},
+        {id:"w2b", t:"הדף באוויר ונבדק בטלפון."},
+        {id:"w2c", t:"הקישור בביו של הדודה."},
+        {id:"w2d", t:"המלצה כתובה מהדודה, ואישור להראות את הדף ללקוחות אחרות."},
+        {id:"w2e", t:"5 הודעות כתובות, כל אחת אישית."},
+        {id:"w2f", t:"5 פניות נשלחו."},
+        {id:"w2g", t:"טבלת מעקב: שם, תאריך, תשובה וסיבה."}
+      ]},
+    { n:3, title:"אבחון ושיחת מכירה", range:"3–9.1", from:"2027-01-03", to:"2027-01-09",
+      goal:"בסוף השבוע: 15 פניות בסך הכול, ואתה יודע לנהל שיחת מכירה מההתחלה ועד המקדמה.",
+      calls:[
+        { n:5, title:"שיחת האבחון",
+          intro:"שואלים על מה שכבר קרה, לא על דעות. על הדף לא מדברים עד הסיכום. השאלות באות בשיחת המכירה, אחרי שהיא ראתה את הפתיחה.",
+          ordered:true, items:[
+          "<b>מאיפה מגיעות היום הפניות, וכמה בחודש?</b> מגלה מה המצב היום.",
+          "<b>ספרי לי על הפנייה האחרונה: איך הגיעה, ומה קרה עד שסגרה (או לא)?</b> מגלה איפה אנשים נופלים בדרך.",
+          "<b>הלקוחה האחרונה שסגרה: למה בחרה דווקא בך?</b> המילים שלה הן הכותרת של הדף.",
+          "<b>מי פנתה ולא סגרה, ומה היא אמרה?</b> ההתנגדויות הופכות לחלקים בדף.",
+          "<b>מה ניסית עד עכשיו? מישהו כבר מציע לבנות לך?</b> מגלה מול מי אתה מתחרה בעסקה.",
+          "<b>כמה שווה לך לקוחה אחת?</b> מגלה אם 350 ₪ הם הרבה או מעט בשבילה.",
+          "<b>אם בעוד חודש היו מגיעות עוד 3 פניות, מה זה היה משנה לך?</b> מגלה כמה זה דחוף לה עכשיו.",
+          "<b>סיכום:</b> \"ראיתי 3 דברים. הדף יפתור את 1 ו-2. את 3 הוא לא יפתור, ובשבילו צריך...\". ואז הצעד הבא ומתי."
+        ]},
+        { n:6, title:"שיחת המכירה", ordered:true, outro:"מתרגלים כשאני משחק קוסמטיקאית שמתלבטת.", items:[
+          "פתיחה: מי אתה, ולמה פנית דווקא אליה.",
+          "האבחון, ומקשיבים יותר משמדברים.",
+          "מראים את הפתיחה שבנית לה ואת הדף של הדודה.",
+          "אומרים מחיר פעם אחת.",
+          "מבקשים מקדמה וקובעים צעד הבא."
+        ]}
+      ],
+      tasks:[
+        {id:"w3a", t:"עוד 10 פניות, 15 בסך הכול."},
+        {id:"w3b", t:"לכל מי שאמרה כן: פתיחה, חלק אחד וסרטון."},
+        {id:"w3c", t:"הודעת המשך למי שלא ענתה 4–5 ימים."},
+        {id:"w3d", t:"סיכום כתוב של כל שיחה, אליי."}
+      ]},
+    { n:4, title:"לקוחה משלמת", range:"10–16.1", from:"2027-01-10", to:"2027-01-16",
+      goal:"בסוף השבוע: 20 פניות, שיחות מכירה אמיתיות, ותמונה ברורה של מה עבד.",
+      calls:[
+        { n:7, title:"אחרי ה\"כן\"", items:[
+          "שיחת אפיון: אוספים תמונות, טיפולים ומחירים, המלצות, ואת הפעולה הראשית של הדף.",
+          "מקדמה של 150 ₪ לפני שמתחילים לבנות.",
+          "מנתחים יחד שיחה אמיתית שלך."
+        ]},
+        { n:8, title:"סיכום", items:[
+          "עוברים על כל התשובות והשיחות: מה עבד, מה לא ולמה.",
+          "מה עושים אחרי הליווי."
+        ]}
+      ],
+      tasks:[
+        {id:"w4a", t:"עוד 5 פניות, 20 בסך הכול."},
+        {id:"w4b", t:"כל תשובה רשומה, גם \"לא\", עם הסיבה."},
+        {id:"w4c", t:"לפחות שיחת מכירה אחת."},
+        {id:"w4d", t:"מי שאמרה כן: מקדמה ואז אפיון."}
+      ]}
+  ],
+  ending:{ range:"17–19.1", from:"2027-01-17", to:"2027-01-19",
+    text:"שיחות המכירה שלך ממשיכות, ואני זמין. אם אחת מהן עוד לא קרתה, אני מצטרף אליה." },
+  overview:[
+    {n:"1", a:"הפעולה הראשית, מבנה של דף שמביא פניות, מה אוספים מהדודה, וחיבור חומרי העבודה ל-Claude", o:"החומר מהדודה נאסף", w:1},
+    {n:"2", a:"עיצוב ו-4 כיוונים לפתיחה. את מי מחפשים: קוסמטיקאיות בלי אתר שצריכות דף עכשיו", o:"טיוטה בבנייה, ורשימה של 30 מועמדות", w:1},
+    {n:"3", a:"בדיקת הטיוטה בטלפון. איך כותבים פנייה, ההצעה והמחיר", o:"הדף באוויר ובביו של הדודה, עם המלצה ממנה", w:2},
+    {n:"4", a:"עוברים על ההודעות שכתבת ושולחים יחד. מה עושים כשהיא עונה \"כן\": פתיחה, חלק אחד וסרטון הסבר", o:"5 פניות ראשונות", w:2},
+    {n:"5", a:"שיחת האבחון: כל השאלות, מה כל שאלה מגלה ומתי שואלים אותה", o:"עוד 10 פניות", w:3},
+    {n:"6", a:"שיחת מכירה: פתיחה, אבחון, הצגת הדף, מחיר וסגירה. תרגול כשאני משחק קוסמטיקאית שמתלבטת", o:"מוכן לשיחות אמיתיות", w:3},
+    {n:"7", a:"שיחת אפיון אחרי \"כן\", הודעות המשך, וניתוח שיחה אמיתית", o:"עוד 5 פניות, 20 בסך הכול", w:4},
+    {n:"8", a:"ניתוח כל התשובות והשיחות, ומה עושים אחרי הליווי", o:"סיכום מול היעדים", w:4}
+  ]
+};
+
+/* החומרים: יתווספו כאן (title, desc, text). */
+const MATERIALS = [];
+
+/* ===== שמירה בטלפון (localStorage), עטוף ב-try כדי שלא יקרוס ===== */
+const KEY = "roy-plan-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+const done = id => !!(state.t && state.t[id]);
+function setDone(id, v){ state.t = state.t || {}; if (v) state.t[id] = 1; else delete state.t[id]; save(); }
+
+/* ===== תאריכים ===== */
+const day = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+function today(){ const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function phase(){
+  const t = today();
+  if (t < day(PLAN.start)) return {kind:"before", week:1};
+  for (const w of PLAN.weeks) if (t >= day(w.from) && t <= day(w.to)) return {kind:"week", week:w.n};
+  if (t <= day(PLAN.ending.to)) return {kind:"ending", week:4};
+  return {kind:"after", week:4};
+}
+function daysUntil(s){ return Math.round((day(s) - today()) / 864e5); }
+const pct = w => Math.round(100 * w.tasks.filter(x => done(x.id)).length / w.tasks.length);
+
+/* ===== עזרים לבנייה ===== */
+const esc = s => s; // התוכן נכתב כאן בקוד, לא מגיע מבחוץ
+function list(items, ordered){
+  return ordered
+    ? `<ol class="num">${items.map(i=>`<li>${i}</li>`).join("")}</ol>`
+    : `<ul class="dots">${items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+}
+function callHTML(c){
+  return `<div class="call">
+    <p class="cn">שיחה ${c.n}${c.when ? ` · ${c.when}` : ""}</p>
+    <h3>${c.title}</h3>
+    ${c.intro ? `<p class="mut">${c.intro}</p>` : ""}
+    ${list(c.items, c.ordered)}
+    ${c.outro ? `<p>${c.outro}</p>` : ""}
+  </div>`;
+}
+function tasksHTML(w){
+  return `<ul class="tasks">${w.tasks.map(x=>`
+    <li><label><input type="checkbox" data-id="${x.id}" ${done(x.id)?"checked":""}><span>${x.t}</span></label></li>`).join("")}</ul>`;
+}
+function weekBody(w){
+  return `
+    <div class="card">
+      <p class="kick">שבוע ${w.n} · ${w.range}</p>
+      <h2>${w.title}</h2>
+      <p class="mut" style="margin:0">${w.goal}</p>
+    </div>
+    <div class="sec"><h2>השיחות</h2><div class="card">${w.calls.map(callHTML).join("")}</div></div>
+    <div class="sec">
+      <h2>המשימות</h2>
+      <div class="bar light" aria-hidden="true"><i data-bar="${w.n}" style="width:${pct(w)}%"></i></div>
+      <p class="mut" data-lbl="${w.n}" style="font-size:15px">${w.tasks.filter(x=>done(x.id)).length} מתוך ${w.tasks.length}</p>
+      <div class="card">${tasksHTML(w)}</div>
+    </div>`;
+}
+function trackHTML(cur){
+  const ph = phase();
+  return `<div class="track">${PLAN.weeks.map(w=>{
+    const cls = w.n === cur && ph.kind !== "after" ? "cur" : (pct(w) === 100 || (ph.kind!=="before" && w.n < ph.week) ? "done" : "");
+    return `<button class="stop ${cls}" data-week="${w.n}">
+      <div class="wk">שבוע ${w.n} · ${w.range}</div>
+      <div class="tt">${w.title}</div>
+      <p class="gl">${w.goal.replace("בסוף השבוע: ","")}</p>
+    </button>`;}).join("")}
+    <div class="stop ${ph.kind==="ending"||ph.kind==="after"?"cur":""}">
+      <div class="wk">סיום · ${PLAN.ending.range}</div>
+      <div class="tt">שיחות המכירה שלך</div>
+      <p class="gl">${PLAN.ending.text}</p>
+    </div></div>`;
+}
+
+/* ===== מסכים ===== */
+const views = {
+  home(){
+    const ph = phase(); const w = PLAN.weeks[ph.week-1];
+    let head;
+    if (ph.kind === "before") {
+      const d = daysUntil(PLAN.start);
+      head = `<p class="kick">${d===1?"מחר":`עוד ${d} ימים`}</p><h2>מתחילים ביום ראשון, 20.12</h2><p>שבוע 1: ${w.title}. אפשר כבר לעבור על מה שמחכה.</p>`;
+    } else if (ph.kind === "week") {
+      head = `<p class="kick">עכשיו · שבוע ${w.n} מתוך 4</p><h2>${w.title}</h2><p>${w.goal}</p>`;
+    } else if (ph.kind === "ending") {
+      head = `<p class="kick">סיום · ${PLAN.ending.range}</p><h2>שיחות המכירה שלך</h2><p>${PLAN.ending.text}</p>`;
+    } else {
+      head = `<p class="kick">הליווי הסתיים</p><h2>כל הכבוד על החודש</h2><p>כל התוכנית נשארת כאן.</p>`;
+    }
+    const showWeek = ph.kind === "before" || ph.kind === "week";
+    return `
+      <section class="hero">
+        <p class="kick">תוכנית ליווי</p>
+        <h1>מ-0 ללקוח הראשון</h1>
+        <p class="dates">20.12.2026 – 19.1.2027</p>
+      </section>
+      <div class="now">${head}
+        ${showWeek ? `<div class="bar" aria-hidden="true"><i data-bar="${w.n}" style="width:${pct(w)}%"></i></div>
+        <div class="barlbl" data-lbl="${w.n}">${w.tasks.filter(x=>done(x.id)).length} מתוך ${w.tasks.length} משימות</div>` : ""}
+      </div>
+      <div id="installBox" class="install card" hidden><p><b>להתקין למסך הבית?</b><br><span class="mut">נפתח כמו אפליקציה, גם בלי אינטרנט.</span></p><button class="btn dark" id="installBtn">התקנה</button></div>
+      ${showWeek ? `<div class="sec"><h2>השיחות השבוע</h2><div class="card">${w.calls.map(callHTML).join("")}</div></div>
+      <div class="sec"><h2>המשימות השבוע</h2><div class="card">${tasksHTML(w)}</div></div>` : ""}
+      <div class="sec"><h2>המסלול</h2>${trackHTML(ph.week)}</div>`;
+  },
+  plan(){
+    const sel = state.sel || phase().week;
+    const w = PLAN.weeks[sel-1];
+    return `
+      <p class="kick">התוכנית</p>
+      <h1>איך החודש עובד</h1>
+      <p>8 שיחות בארבעה שבועות: בשבוע 1 בונים את הדף של הדודה, ומשבוע 2 כבר פונים ללקוחות. בין שיחה לשיחה אתה עושה את המשימה ושולח לי מה שעשית.</p>
+      <div class="card"><p><b>איך פונים ללקוחות:</b> ההודעה מציגה בעיה שראית אצלה ואיך דף פותר אותה, ומציעה להכין לה טיוטה בחינם. רק מי שעונה "כן" מקבלת פתיחה של דף, עוד חלק אחד וסרטון הסבר בקול שלך. ככה אתה לא בונה לשווא.</p>
+      <p style="margin:0"><b>הקצב גמיש:</b> אם תתקדם מהר, תשלח פניות כבר אחרי שיחה 3. אם זה ייקח יותר זמן, נזיז. הכול אפשר לשנות לפי מה שקורה.</p></div>
+      <div class="sec"><h2>8 השיחות</h2><div class="card">${PLAN.overview.map(r=>`
+        <div class="row"><div class="n">${r.n}</div><div class="a">${r.a}</div><div class="o">← ${r.o}</div></div>`).join("")}
+      </div><p class="note"><b>אני מצטרף לאחת משיחות המכירה האמיתיות שלך,</b> ואחריה נותן לך משוב.</p></div>
+      <div class="sec" id="weeks"><h2>שבוע אחרי שבוע</h2>
+        <div class="chips" role="group" aria-label="בחירת שבוע">${PLAN.weeks.map(x=>`<button class="chip" data-sel="${x.n}" aria-pressed="${x.n===sel}">שבוע ${x.n}</button>`).join("")}</div>
+        ${weekBody(w)}
+      </div>
+      <div class="sec"><div class="card"><p class="kick">סיום · ${PLAN.ending.range}</p><p style="margin:0">${PLAN.ending.text}</p></div></div>`;
+  },
+  mat(){
+    if (!MATERIALS.length) return `
+      <p class="kick">חומרי העבודה</p><h1>החומרים</h1>
+      <p>4 חומרים שמדביקים כהוראות בפרויקט שלך ב-Claude: עקרונות העיצוב, חומר אמיתי, 4 הכיוונים לפתיחה, והשיטה של הפנייה והסרטון.</p>
+      <div class="card"><p style="margin:0" class="mut">החומרים יעלו כאן לפני שיחה 1.</p></div>`;
+    return `
+      <p class="kick">חומרי העבודה</p><h1>החומרים</h1>
+      <p>כל חומר מעתיקים בלחיצה ומדביקים בפרויקט שלך ב-Claude. ככה כל דף נבנה לפי אותם כללים.</p>
+      ${MATERIALS.map((m,i)=>`<div class="card mat"><p class="kick">${i+1} מתוך ${MATERIALS.length}</p><h3>${m.title}</h3><p class="mut">${m.desc}</p>
+        <button class="btn green" data-copy="${i}">העתק את החומר</button></div>`).join("")}
+      <p class="note"><b>חשוב:</b> החומרים לשימוש שלך בלבד. אסור להעביר אותם לאף אחד.</p>`;
+  },
+  terms(){
+    return `
+      <p class="kick">המטרה והתנאים</p>
+      <h1>מה החודש הזה נותן לך</h1>
+      <p>כל מה שאני יודע על דפי נחיתה ועל המכירה שלהם עובר אליך בחודש הזה, צעד אחרי צעד. כל שלב נבנה על השלב שלפניו: קודם בונים מוצר טוב, ואז לומדים למכור אותו.</p>
+      <div class="sec"><h2>מה תדע בסוף החודש</h2><div class="card">${list([
+        "<b>לבנות דף נחיתה שמביא פניות:</b> מבנה, עיצוב, התאמה לקהל, ואיך כל חלק בדף מקרב את הלקוחה לפנות.",
+        "<b>לעצב דף שנראה מקצועי ואמיתי:</b> מסך ראשון, גדלים, מרווחים, תמונות, זהות וקצב.",
+        "<b>לתמחר את עצמך:</b> כמה לבקש, איך מציגים את המחיר, ולמה תמיד לוקחים מקדמה.",
+        "<b>לשלוח פניות קרות:</b> את מי מחפשים, מה כותבים, ואיך עוקבים אחרי התשובות.",
+        "<b>לנהל שיחת מכירה:</b> איך פותחים אותה, איך מדברים בה, איך משווקים את עצמך, ואיך סוגרים.",
+        "<b>לנהל שיחת אפיון אחרי \"כן\":</b> איך אוספים מהלקוחה את כל מה שצריך לדף."
+      ])}</div></div>
+      <div class="sec"><h2>מה יהיה לך ביד בסוף החודש</h2><div class="card">${list([
+        "הדף של הדודה שלך באוויר ובביו שלה, עומד בכל הפרמטרים: עיצוב, מבנה נכון ודף שמביא פניות. יחד איתו, המלצה כתובה ממנה.",
+        "20 פניות קרות שנשלחו לקוסמטיקאיות, וכל תשובה רשומה.",
+        "<b>היעד: לקוחה משלמת ראשונה,</b> מעבר לדף של הדודה."
+      ])}<p class="mut" style="margin:6px 0 0">יעד ולא הבטחה: התוצאה תלויה גם בכמה תעבוד ובמה שהשוק יענה.</p></div></div>
+      <div class="sec"><h2>מה כלול</h2><div class="card">${list([
+        "<b>2 שיחות בשבוע, שעה כל אחת (8 בחודש).</b> את הזמנים נתאם כל שבוע מחדש. בכל שיחה מנתחים לעומק את מה שעשית וקובעים את הצעד הבא. שיחה שבוטלה נדחית, לא נמחקת.",
+        "<b>זמינות לאורך היום:</b> הודעות ושיחות קצרות בלי הגבלה. אני עונה עד הערב.",
+        "<b>בדיקה של כל דף שאתה בונה,</b> עם הערות מסודרות.",
+        "<b>חומרי עבודה כתובים, שאפשר להדביק כהוראות ל-Claude:</b> עקרונות העיצוב, מבנה הדף, איך משתמשים בחומר אמיתי, שיטת 4 הכיוונים לפתיחה של דף, ושיטת הפנייה ללקוחות."
+      ])}</div><p class="note"><b>חשוב:</b> החומרים שאני שולח הם לשימוש שלך בלבד. אסור להעביר אותם לאף אחד.</p></div>
+      <div class="sec"><h2>תאריכים ותשלום</h2><div class="card">${list([
+        "<b>הליווי:</b> מיום ראשון, 20.12.2026, עד יום שלישי, 19.1.2027.",
+        "<b>המחיר:</b> 900 ₪.",
+        "<b>מקדמה:</b> 450 ₪ (400 ₪ שולמו, ו-50 ₪ נוספים ב-17.12).",
+        "<b>היתרה, 450 ₪:</b> ביום שלישי, 29.12.2026. אם תחליט לא להמשיך, נעצור שם ולא תשלם את היתרה."
+      ])}</div></div>`;
+  }
+};
+
+/* ===== ניווט ===== */
+const view = document.getElementById("view");
+let current = "home";
+function go(name, keepScroll){
+  current = name;
+  // טווחי מספרים (20–26.12, 10–15) מוצגים משמאל לימין, אחרת בעברית הם מתהפכים
+  view.innerHTML = views[name]().replace(/(\d[\d.]*)( ?– ?)(\d[\d.]*)/g, '<span dir="ltr">$1$2$3</span>');
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === name ? "page" : "false"));
+  if (!keepScroll) window.scrollTo(0, 0);
+  try { history.replaceState(null, "", "#" + name); } catch(e){}
+  showInstall();
+}
+document.querySelector("nav.tabs").addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (b) go(b.dataset.go); });
+
+view.addEventListener("change", e => {
+  const c = e.target.closest("input[data-id]"); if (!c) return;
+  setDone(c.dataset.id, c.checked);
+  const w = PLAN.weeks.find(x => x.tasks.some(t => t.id === c.dataset.id));
+  const n = w.tasks.filter(x=>done(x.id)).length;
+  view.querySelectorAll(`[data-bar="${w.n}"]`).forEach(el => el.style.width = pct(w) + "%");
+  view.querySelectorAll(`[data-lbl="${w.n}"]`).forEach(el => el.textContent = `${n} מתוך ${w.tasks.length}${current==="home"?" משימות":""}`);
+  if (c.checked && n === w.tasks.length) toast(`שבוע ${w.n} הושלם ✓`);
+});
+view.addEventListener("click", e => {
+  const s = e.target.closest("[data-sel]");
+  if (s) { state.sel = +s.dataset.sel; save(); go("plan", true); document.getElementById("weeks").scrollIntoView({block:"start"}); return; }
+  const wk = e.target.closest("button[data-week]");
+  if (wk) { state.sel = +wk.dataset.week; save(); go("plan"); document.getElementById("weeks").scrollIntoView({block:"start"}); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) copyText(MATERIALS[+cp.dataset.copy].text);
+});
+
+/* ===== העתקה ===== */
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast("הועתק. עכשיו מדביקים ב-Claude"); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); let ok=false; try { ok = document.execCommand("copy"); } catch(_){}
+    ta.remove(); toast(ok ? "הועתק. עכשיו מדביקים ב-Claude" : "לא הצלחתי להעתיק. נסה שוב");
+  }
+}
+let tt; function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("on"), 2200); }
+
+/* ===== התקנה למסך הבית (PWA) ===== */
+let deferred = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showInstall(); });
+function showInstall(){
+  const box = document.getElementById("installBox"); if (!box) return;
+  box.hidden = !deferred;
+  const b = document.getElementById("installBtn");
+  if (b) b.onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; showInstall(); };
+}
+window.addEventListener("appinstalled", () => { deferred = null; showInstall(); toast("הותקן במסך הבית"); });
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+go(views[location.hash.slice(1)] ? location.hash.slice(1) : "home");
+</script>
+</body>
+</html>
